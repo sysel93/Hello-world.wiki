@@ -8,11 +8,6 @@ The **Bosch BMP180 Barometric Pressure Sensor** is the Arduino module, which is 
 ![](https://e.allegroimg.com/s128/065534/796015a94c239ebd6c4e3a98e97e)
 
 
-You can get more information on the website of the manufacturer:
-
-[<BOSCH - BMP180>](https://www.bosch-sensortec.com/bst/products/all_products/bmp180)
-
-
 In order to understand the logic behind this sensor, we need to write about the principle of its function:
 
 ### I2C
@@ -113,10 +108,13 @@ Example of Arduino wire connection:
 | SCL  | 21  |
 
 
-### Datasheet
+### More information
 
 You can download the datasheet in PDF here:
 
-[BMP180-Datasheet.pdf](https://cdn-shop.adafruit.com/datasheets/BST-BMP180-DS000-09.pdf)
+[BOSCH_BMP180-Datasheet.pdf](https://cdn-shop.adafruit.com/datasheets/BST-BMP180-DS000-09.pdf)
 
 
+You can also get more information on the website of the manufacturer:
+
+[<BOSCH - website>](https://www.bosch-sensortec.com/bst/products/all_products/bmp180)
