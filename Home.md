@@ -21,7 +21,7 @@ In order to understand the logic behind this sensor, we need to write about the 
 
 > Sometimes we can meet the name of TWI (Two Wire Interface) used by _Atmel_. 
 
-Peripherals that can communicate via I2C must have **SCL** (Synchronous Clock) and **SDA** (Synchronous Data) pins. This way we can connect up to 128 devices with 4 wires (including VCC power supply and GND grounding). In our case, the _Ardiuno MEGA 2560 microcontroller_ will work as a **master**, which is connected only once and simultaneously controls communication and generates a clock signal on the SCL pine. the other connected peripherals are **slave** type - they are controlled by the master.
+Peripherals that can communicate via I2C must have **SCL** (Synchronous Clock) and **SDA** (Synchronous Data) pins. This way we can connect up to 128 devices with 4 wires (including VCC power supply and GND grounding). In our case, the _Arduino MEGA 2560 microcontroller_ will work as a **master**, which is connected only once and simultaneously controls communication and generates a clock signal on the SCL pine. the other connected peripherals are **slave** type - they are controlled by the master.
 
 
 ### Interrupt
@@ -31,7 +31,7 @@ Each microprocessor has two different types of interrupts.
 * Pin change 
 
 The _Atmega 168/328 microprocessor_ (
-***eg, Arduino UNO
+*** eg, Arduino UNO
 ) has only two external pins to interrupt INTO and INTI. These are pins 2 and 3. These interruptions can be set to trigger on RISING or FALLING signals. The triggers are disrupted by hardware, and the interruption is very fast. Arduino MEGA 2560 has several pins for interruptions (eg pins 20 and 21).
 
 
