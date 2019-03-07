@@ -1,12 +1,9 @@
-# **Hello!** Welcome to the Hello-world wiki!
-
-
 # Bosch BMP180 Barometric Pressure Sensor
 
 
 ## Specification
 
-The Bosch BMP180 Barometric Pressure Sensor is the Arduino module, which is a less expensive and less accurate BMP085 sensor variant. This sensor also allows temperature measurement. Using these two measured values, we can obtain an altitude value. The pressure can be measured at a range of 300 to 1100 hPa with an accuracy of ± 4 hPa. Temperature measurement is possible from 0 to 65 ° C and accuracy ± 2 ° C. The altitude measured can then be between -500 and 9000 m above sea level. The sensor has 4 pins to connect to the Arduin board. These are SCL pins (synchronous clocks), SDA (synchronous data), VCC (power) and GND (grounding).
+The **Bosch BMP180 Barometric Pressure Sensor** is the Arduino module, which is a less expensive and less accurate _BMP085 sensor_ variant. This sensor also allows temperature measurement. Using these two measured values, we can obtain an altitude value. The pressure can be measured at a range of 300 to 1100 hPa with an accuracy of _± 4 hPa_. Temperature measurement is possible from _0_ to _65 ° C _and accuracy ± 2 ° C. The altitude measured can then be between -500 and 9000 m above sea level. The sensor has 4 pins to connect to the Arduin board. These are **SCL** pins (synchronous clocks), **SDA** (synchronous data), **VCC** (power) and **GND** (grounding).
 
 ![](https://e.allegroimg.com/s128/065534/796015a94c239ebd6c4e3a98e97e)
 
@@ -14,16 +11,21 @@ In order to understand the logic behind this sensor, we need to write about the 
 
 ### I2C
 
-I2C (Inter-Intergated Circuit) is a multi-mastered computer serial bus that is used to connect low-speed peripherals to a motherboard, a built-in system, or a mobile phone. Sometimes we can meet the name of TWI (Two Wire Interface) used by Atmel. Peripherals that can communicate via I2C must have SCL (Synchronous Clock) and SDA (Synchronous Data) pins. This way we can connect up to 128 devices with 4 wires (including VCC power supply and GND grounding). In our case, the Ardiuno MEGA 2560 microcontroller will work as a master, which is connected only once and simultaneously controls communication and generates a clock signal on the SCL pine. the other connected peripherals are slave type - they are controlled by the master.
+**I2C** (Inter-Intergated Circuit) is a multi-mastered computer serial bus that is used to connect low-speed peripherals to a motherboard, a built-in system, or a mobile phone. Sometimes we can meet the name of TWI (Two Wire Interface) used by _Atmel_. Peripherals that can communicate via I2C must have SCL (Synchronous Clock) and SDA (Synchronous Data) pins. This way we can connect up to 128 devices with 4 wires (including VCC power supply and GND grounding). In our case, the _Ardiuno MEGA 2560 microcontroller_ will work as a master, which is connected only once and simultaneously controls communication and generates a clock signal on the SCL pine. the other connected peripherals are slave type - they are controlled by the master.
+
 
 ### Interrupt
 
-Each microprocessor has two different types of interrupts. "External" and "pin change". The Atmega 168/328 microprocessor (eg, Arduino UNO) has only two external pins to interrupt INTO and INTI. These are pins 2 and 3. These interruptions can be set to trigger on RISING or FALLING signals. The triggers are disrupted by hardware, and the interruption is very fast. Arduino MEGA 2560 has several pins for interruptions (eg pins 20 and 21).
+Each microprocessor has two different types of interrupts. 
+* External
+* Pin change 
+
+The Atmega 168/328 microprocessor (eg, Arduino UNO) has only two external pins to interrupt INTO and INTI. These are pins 2 and 3. These interruptions can be set to trigger on RISING or FALLING signals. The triggers are disrupted by hardware, and the interruption is very fast. Arduino MEGA 2560 has several pins for interruptions (eg pins 20 and 21).
 
 
 ## Experiment description
 
-### Outline of the application
+### Outline of the experiment
 
 1. Adding a library
 2. Writing a Arduino IDE source code
@@ -33,25 +35,50 @@ Each microprocessor has two different types of interrupts. "External" and "pin c
 6. Importing into Simulink
 
 
+### Example of source code
+
+```
+#include <Wire.h> 
+#include <Adafruit_BMP085.h> // Pridanie knižníc pre Wire (I2C) komunikáciu a pre náš senzoe BMP180
+Adafruit_BMP085 bmp180; // Inicializácia senzoru BMP180 z kžniceni BMP085 
+int korekce = 19; // Košstanta s korekciou merania v hPa 
+bool stepEnable= false; 
+unsigned long maxVal= 62500; // Nastavenie parametrov pre interrupt 
+
+void setup() { 
+TCCR5A = 0; // Nastavenie modelu CTC 
+TCCR5B |= (1<<WGM52); // Nastavenie modelu CTC 
+TCCR5B |= (1<<CS51); // Nstavenie prescaler-a na 64 
+TCCR5B |= (1<<CS50); 
+OCR5A = maxVal - 1; // Nastavenie max. hodnoty, po ktorej sa spustí interrupt 
+TIMSK5 |= (1<< OCIE5A); // "Dovoľuje" interrupt-y 
+sei(); // "Dovoľuje" všetky interrupt-y 
+Serial.begin(9600) ; // Rýchlosť komunikácie nastavená na 9600 BAUD 
+  bmp180.begin(); // Zapnutie komunikáci zo senzorom BMP 180 
+} 
+
+void loop() { 
+
+if(stepEnable){ // podmienka pre interrupt 
+Serial.print("Teplota v miestnosti je: "); // výpis teploty ve stupňoch Celsia 
+Serial.print(bmp180.readTemperature()); 
+Serial.println(" °C"); 
+Serial.print("Atmosferický tlak je: "); // výpis barometrického tlaku v hekto Pascaloch 
+Serial.print((bmp180.readPressure() + korekce*100)/100.00); 
+Serial.println(" hPa"); 
+Serial.println("Hodnoty platia pre Bratislavu- časť Rača"); 
+Serial.println("-----------------------"); 
+stepEnable= false; 
+} 
+} 
+
+ISR(TIMER5_COMPA_vect){ // ISR (Interrupt Servis Routine) - vykonáva sa v prípade resetu temera 
+stepEnable= true; 
+} // Koniec programu
+```
 
 
-* Termistor
 
-![](https://www.kitronik.co.uk/media/catalog/product/cache/1/small_image/200x/9df78eab33525d08d6e5fb8d27136e95/c/3/c3006-2k2_large_22k_thermistor.jpg)
-* Arduino MEGA 2560
-
-![](https://potentiallabs.com/cart/image/cache/catalog/Arduino%20Kits/Arduino_Mega_2560_India-200x200.jpg)
-
-### Where you can buy it
-
-1. [Micro SD card module](https://potentiallabs.com/cart/buy-micro-sd-card-module-online-hyderabad-india) 
-2. [Arduino MEGA 2560](https:/gme.sk/vyvojovy-kit-arduino-mega-adk)
-3. [Termistor](https://gme.sk/termistor-ntc-ntc-640-12k)
-
-
-## How to make it
-
-### SC card module
 
 The **_micro SD card_** breakout board is a peripheral that is compatible with the Arduino MEGA 2560. However, we need to use the library for that specified, namely _<SPI.h>_ and _<SD.h>_. The adapter itself has **CS** (~~chip select~~), **SCK** (~~serial clock~~), **MOSI** (~~master-out, slave-in~~),**MISO** (~~master-in, slave-out~~) to power.
 
@@ -105,11 +132,7 @@ You can include library using this code:
 
  `#include <SD.h>`
 
-### How to initialize SD card
 
-```
-#include <Wire.h> #include <Adafruit_BMP085.h> // Pridanie knižníc pre Wire (I2C) komunikáciu a pre náš senzoe BMP180 Adafruit_BMP085 bmp180; // Inicializácia senzoru BMP180 z kžniceni BMP085 int korekce = 19; // Košstanta s korekciou merania v hPa bool stepEnable= false; unsigned long maxVal= 62500; // Nastavenie parametrov pre interrupt void setup() { TCCR5A = 0; // Nastavenie modelu CTC TCCR5B |= (1<<WGM52); // Nastavenie modelu CTC TCCR5B |= (1<<CS51); // Nstavenie prescaler-a na 64 TCCR5B |= (1<<CS50); OCR5A = maxVal - 1; // Nastavenie max. hodnoty, po ktorej sa spustí interrupt TIMSK5 |= (1<< OCIE5A); // "Dovoľuje" interrunt-y sei(); // "Dovoľuje" všetky interrunt-y Serial.begin(9600) ; // Rýchlosť komunikácie nastavená na 9600 BAUD bmp180.begin(); // Zapnutie komunikáci zo senzorom BMP 180 } void loop() { if(stepEnable){ // podmienka pre interrupt Serial.print("Teplota v miestnosti je: "); // výpis teploty ve stupňoch Celsia Serial.print(bmp180.readTemperature()); Serial.println(" °C"); Serial.print("Atmosferický tlak je: "); // výpis barometrického tlaku v hekto Pascaloch Serial.print((bmp180.readPressure() + korekce*100)/100.00); Serial.println(" hPa"); Serial.println("Hodnoty platia pre Bratislavu- časť Rača"); Serial.println("-----------------------"); stepEnable= false; } } ISR(TIMER5_COMPA_vect){ // ISR (Interrupt Servis Routine) - vykonáva sa v prípade resetu temera stepEnable= true; } // Koniec programu
-```
 
 You can download PDF:
 
