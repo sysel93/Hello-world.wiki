@@ -3,7 +3,7 @@
 
 ## Specification
 
-The **Bosch BMP180 Barometric Pressure Sensor** is the Arduino module, which is a less expensive and less accurate _BMP085 sensor_ variant. This sensor also allows temperature measurement. Using these two measured values, we can obtain an altitude value. The pressure can be measured at a range of 300 to 1100 hPa with an accuracy of _± 4 hPa_. Temperature measurement is possible from _0_ to _65 ° C_ and accuracy ± 2 ° C. The altitude measured can then be between -500 and 9000 m above sea level. The sensor has 4 pins to connect to the Arduin board. These are **SCL** pins (synchronous clocks), **SDA** (synchronous data), **VCC** (power) and **GND** (grounding).
+The **Bosch BMP180 Barometric Pressure Sensor** is the Arduino module, which is a less expensive and less accurate _BMP085 sensor_ variant. This sensor also allows temperature measurement. Using these two measured values, we can obtain an altitude value. The pressure can be measured at a range of _300_ to _1100 hPa_ with an accuracy of _± 4 hPa_. Temperature measurement is possible from _0_ to _65 ° C_ and accuracy _± 2 ° C_. The altitude measured can then be between _-500_ and _9000 m_ above sea level. The sensor has 4 pins to connect to the Arduin board. These are **SCL** pins (synchronous clocks), **SDA** (synchronous data), **VCC** (power) and **GND** (grounding).
 
 ![](https://e.allegroimg.com/s128/065534/796015a94c239ebd6c4e3a98e97e)
 
@@ -17,7 +17,11 @@ In order to understand the logic behind this sensor, we need to write about the 
 
 ### I2C
 
-**I2C** (Inter-Intergated Circuit) is a multi-mastered computer serial bus that is used to connect low-speed peripherals to a motherboard, a built-in system, or a mobile phone. Sometimes we can meet the name of TWI (Two Wire Interface) used by _Atmel_. Peripherals that can communicate via I2C must have SCL (Synchronous Clock) and SDA (Synchronous Data) pins. This way we can connect up to 128 devices with 4 wires (including VCC power supply and GND grounding). In our case, the _Ardiuno MEGA 2560 microcontroller_ will work as a master, which is connected only once and simultaneously controls communication and generates a clock signal on the SCL pine. the other connected peripherals are slave type - they are controlled by the master.
+**I2C** (Inter-Intergated Circuit) is a multi-mastered computer serial bus that is used to connect low-speed peripherals to a motherboard, a built-in system, or a mobile phone. 
+
+> Sometimes we can meet the name of TWI (Two Wire Interface) used by _Atmel_. 
+
+Peripherals that can communicate via I2C must have **SCL** (Synchronous Clock) and **SDA** (Synchronous Data) pins. This way we can connect up to 128 devices with 4 wires (including VCC power supply and GND grounding). In our case, the _Ardiuno MEGA 2560 microcontroller_ will work as a **master**, which is connected only once and simultaneously controls communication and generates a clock signal on the SCL pine. the other connected peripherals are **slave** type - they are controlled by the master.
 
 
 ### Interrupt
@@ -26,7 +30,9 @@ Each microprocessor has two different types of interrupts.
 * External
 * Pin change 
 
-The Atmega 168/328 microprocessor (eg, Arduino UNO) has only two external pins to interrupt INTO and INTI. These are pins 2 and 3. These interruptions can be set to trigger on RISING or FALLING signals. The triggers are disrupted by hardware, and the interruption is very fast. Arduino MEGA 2560 has several pins for interruptions (eg pins 20 and 21).
+The _Atmega 168/328 microprocessor_ (
+***eg, Arduino UNO
+) has only two external pins to interrupt INTO and INTI. These are pins 2 and 3. These interruptions can be set to trigger on RISING or FALLING signals. The triggers are disrupted by hardware, and the interruption is very fast. Arduino MEGA 2560 has several pins for interruptions (eg pins 20 and 21).
 
 
 ## Experiment description
