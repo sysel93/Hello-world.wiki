@@ -105,7 +105,7 @@ stepEnable= true;
 
 Example of Arduino wire connection:
 
-| Pin Out  | Arduino pinns |
+| Pin Out  | Arduino pins |
 | ------------- | ------------- |
 | VCC | 3,3V  |
 | GND  | GND  |
@@ -113,7 +113,9 @@ Example of Arduino wire connection:
 | SCL  | 21  |
 
 
-You can download the datasheet in PDF:
+### Datasheet
+
+You can download the datasheet in PDF here:
 
 [BMP180-Datasheet.pdf](https://cdn-shop.adafruit.com/datasheets/BST-BMP180-DS000-09.pdf)
 
